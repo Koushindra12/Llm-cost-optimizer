@@ -1,7 +1,7 @@
 import { DEMO_WORKLOADS } from "@/data/demo-workloads";
 import type { LeadCaptureEntry, WorkloadItem } from "@/types/workload";
 
-const WORKLOADS_KEY = "llm_cost_optimizer_workloads_v1";
+const WORKLOADS_KEY = "llm_cost_optimizer_workloads_v2";
 const LEADS_KEY = "llm_cost_optimizer_leads_v1";
 const SIDEBAR_KEY = "llm_cost_optimizer_sidebar_collapsed_v1";
 

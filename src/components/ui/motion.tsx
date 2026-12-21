@@ -23,7 +23,6 @@ export function AnimatedNumber({
 
   React.useEffect(() => {
     if (prefersReduced) {
-      setDisplay(value);
       prevRef.current = value;
       return;
     }
@@ -38,7 +37,11 @@ export function AnimatedNumber({
     return () => controls.stop();
   }, [value, prefersReduced]);
 
-  return <span className={className}>{formatter(display)}</span>;
+  return (
+    <span className={className}>
+      {formatter(prefersReduced ? value : display)}
+    </span>
+  );
 }
 
 export function MotionSection({

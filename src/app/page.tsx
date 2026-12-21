@@ -14,9 +14,10 @@ import {
 } from "@/components/ui/card";
 import { useWorkloads } from "@/context/workload-context";
 import { formatCurrency } from "@/lib/format";
+import { formatCost } from "@/lib/cost-engine";
 
 export default function StageOneHomePage() {
-  const { analysis, workloads, setLeadModalOpen } = useWorkloads();
+  const { analysis, baseCostSummary, workloads, setLeadModalOpen } = useWorkloads();
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#111827]">
@@ -89,14 +90,14 @@ export default function StageOneHomePage() {
 
           <Card>
             <CardHeader>
-              <CardDescription>Current Monthly Spend (Mock)</CardDescription>
+              <CardDescription>Current Monthly Spend (Base Engine)</CardDescription>
               <CardTitle className="text-2xl tabular-nums">
-                {formatCurrency(analysis.totalCurrentMonthlySpend)}
+                {formatCost(baseCostSummary.combinedMonthlyCost)}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-xs text-[#64748B]">
-                Illustrative token calculation across 6 providers.
+                Deterministic calculation using verified catalog rates.
               </p>
             </CardContent>
           </Card>

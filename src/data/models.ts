@@ -1,46 +1,13 @@
-import type { ModelSpec, ProviderMeta } from "@/types/pricing";
+import type { ModelSpec } from "@/types/pricing";
 import type { ProviderId, QualityRequirement, TaskType } from "@/types/workload";
+import {
+  VERIFIED_MODEL_CATALOG,
+  VERIFIED_PROVIDERS,
+  VERIFIED_PROVIDER_LIST,
+} from "@/data/pricing/catalog";
 
-export const PROVIDERS: Record<ProviderId, ProviderMeta> = {
-  openai: {
-    id: "openai",
-    name: "OpenAI",
-    shortName: "OpenAI",
-    badgeColor: "#111827",
-  },
-  anthropic: {
-    id: "anthropic",
-    name: "Anthropic",
-    shortName: "Anthropic",
-    badgeColor: "#B45309",
-  },
-  google: {
-    id: "google",
-    name: "Google Gemini",
-    shortName: "Gemini",
-    badgeColor: "#0F766E",
-  },
-  mistral: {
-    id: "mistral",
-    name: "Mistral",
-    shortName: "Mistral",
-    badgeColor: "#C2410C",
-  },
-  deepseek: {
-    id: "deepseek",
-    name: "DeepSeek",
-    shortName: "DeepSeek",
-    badgeColor: "#1D4ED8",
-  },
-  groq: {
-    id: "groq",
-    name: "Groq / Llama",
-    shortName: "Groq",
-    badgeColor: "#7C3AED",
-  },
-};
-
-export const PROVIDER_LIST: ProviderMeta[] = Object.values(PROVIDERS);
+export const PROVIDERS = VERIFIED_PROVIDERS;
+export const PROVIDER_LIST = VERIFIED_PROVIDER_LIST;
 
 export const TASK_TYPE_LABELS: Record<
   TaskType,
@@ -318,6 +285,51 @@ export const MOCK_MODELS: ModelSpec[] = [
 ];
 
 export function getModelById(modelId: string): ModelSpec {
+  const verified = VERIFIED_MODEL_CATALOG.find((m) => m.modelId === modelId);
+  if (
+    verified &&
+    verified.inputPricePer1M !== null &&
+    verified.outputPricePer1M !== null
+  ) {
+    return {
+      id: verified.modelId,
+      name: verified.displayName,
+      provider: verified.providerId,
+      inputPricePer1M: verified.inputPricePer1M,
+      outputPricePer1M: verified.outputPricePer1M,
+      qualityScore:
+        verified.estimatedQualityTier === "Frontier"
+          ? 95
+          : verified.estimatedQualityTier === "Balanced"
+            ? 88
+            : 82,
+      qualityTier: verified.estimatedQualityTier,
+      supportsCaching: verified.promptCaching.supported,
+      cacheDiscountRatio:
+        verified.promptCaching.supported &&
+        verified.promptCaching.cacheReadMultiplier !== undefined
+          ? 1 - verified.promptCaching.cacheReadMultiplier
+          : 0,
+      supportsBatch: verified.batchPricing.supported,
+      batchDiscountRatio:
+        verified.batchPricing.supported &&
+        verified.batchPricing.discountPercentage !== null
+          ? verified.batchPricing.discountPercentage / 100
+          : 0,
+      strengths: ["customer-support", "rag-qa", "code-generation", "summarization"],
+      maxRecommendedRequirement:
+        verified.category === "flagship"
+          ? "critical"
+          : verified.category === "mid-tier"
+            ? "high"
+            : "standard",
+      contextWindowLabel: verified.contextWindowTokens
+        ? `${Math.round(verified.contextWindowTokens / 1000)}K`
+        : "128K",
+      latencyTier: verified.category === "smallest" ? "Ultra-Low" : "Moderate",
+      tradeOffSummary: verified.contextPricingNote ?? "Verified catalog rate.",
+    };
+  }
   return MOCK_MODELS.find((m) => m.id === modelId) ?? MOCK_MODELS[0];
 }
 
