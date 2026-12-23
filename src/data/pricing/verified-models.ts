@@ -35,8 +35,15 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.4,
+      minCacheableTokens: 1024,
+      defaultTtlMinutes: 30,
+      defaultTtlLabel: "30m default (12h extended optional)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 720,
+      extendedTtlLabel: "12h extended",
+      extendedCacheWriteMultiplier: 2.5,
       cacheReadMultiplier: 0.05,
-      summary: "Cached input billed at $0.40 / 1M tokens (95% discount).",
+      summary: "Cached input $0.40 / 1M (95% off); min 1,024 tokens; 1.25x write (30m TTL) or 2.5x (12h TTL).",
     },
     batchPricing: {
       supported: true,
@@ -47,6 +54,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Up to 24 hours",
       stackableWithCaching: null,
       summary: "Batch API provides 50% off standard input ($4.00) and output ($20.00).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "OpenAI Reserved Capacity / Scale Tier",
+      mechanism: "reserved-capacity-contract",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires OpenAI Enterprise agreement for $PM Reserved Capacity or Scale Tier.",
+      unusedCapacityRisk:
+        "Prepaid $PM reservation is commit-or-lose; bursts overflow to PAYG while idle minutes remain billed.",
+      officialSourceUrl: "https://openai.com/api/pricing/",
+      summary:
+        "Eligible via custom $PM Reserved Capacity / Scale Tier (30+ days); no fixed public % discount published.",
     },
   },
   {
@@ -69,8 +93,15 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.1,
+      minCacheableTokens: 1024,
+      defaultTtlMinutes: 30,
+      defaultTtlLabel: "30m default (12h extended optional)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 720,
+      extendedTtlLabel: "12h extended",
+      extendedCacheWriteMultiplier: 2.5,
       cacheReadMultiplier: 0.05,
-      summary: "Cached input billed at $0.10 / 1M tokens (95% discount).",
+      summary: "Cached input $0.10 / 1M (95% off); min 1,024 tokens; 1.25x write (30m TTL) or 2.5x (12h TTL).",
     },
     batchPricing: {
       supported: true,
@@ -81,6 +112,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Up to 24 hours",
       stackableWithCaching: null,
       summary: "Batch API provides 50% off standard input ($1.00) and output ($5.00).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "OpenAI Reserved Capacity / Scale Tier",
+      mechanism: "reserved-capacity-contract",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires OpenAI Enterprise agreement for $PM Reserved Capacity or Scale Tier.",
+      unusedCapacityRisk:
+        "Prepaid $PM reservation is commit-or-lose; bursts overflow to PAYG while idle minutes remain billed.",
+      officialSourceUrl: "https://openai.com/api/pricing/",
+      summary:
+        "Eligible via custom $PM Reserved Capacity / Scale Tier (30+ days); no fixed public % discount published.",
     },
   },
   {
@@ -102,8 +150,15 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.05,
+      minCacheableTokens: 1024,
+      defaultTtlMinutes: 30,
+      defaultTtlLabel: "30m default (12h extended optional)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 720,
+      extendedTtlLabel: "12h extended",
+      extendedCacheWriteMultiplier: 2.5,
       cacheReadMultiplier: 0.05,
-      summary: "Cached input billed at $0.05 / 1M tokens (95% discount).",
+      summary: "Cached input $0.05 / 1M (95% off); min 1,024 tokens; 1.25x write (30m TTL) or 2.5x (12h TTL).",
     },
     batchPricing: {
       supported: true,
@@ -114,6 +169,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Up to 24 hours",
       stackableWithCaching: null,
       summary: "Batch API provides 50% off standard input ($0.50) and output ($2.50).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "OpenAI Reserved Capacity / Scale Tier",
+      mechanism: "reserved-capacity-contract",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires OpenAI Enterprise agreement for $PM Reserved Capacity or Scale Tier.",
+      unusedCapacityRisk:
+        "Prepaid $PM reservation is commit-or-lose; bursts overflow to PAYG while idle minutes remain billed.",
+      officialSourceUrl: "https://openai.com/api/pricing/",
+      summary:
+        "Eligible via custom $PM Reserved Capacity / Scale Tier (30+ days); no fixed public % discount published.",
     },
   },
   {
@@ -135,8 +207,15 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.01,
+      minCacheableTokens: 1024,
+      defaultTtlMinutes: 30,
+      defaultTtlLabel: "30m default (12h extended optional)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 720,
+      extendedTtlLabel: "12h extended",
+      extendedCacheWriteMultiplier: 2.5,
       cacheReadMultiplier: 0.1,
-      summary: "Cached input billed at $0.01 / 1M tokens (90% discount).",
+      summary: "Cached input $0.01 / 1M (90% off); min 1,024 tokens; 1.25x write (30m TTL) or 2.5x (12h TTL).",
     },
     batchPricing: {
       supported: true,
@@ -147,6 +226,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Up to 24 hours",
       stackableWithCaching: null,
       summary: "Batch API provides 50% off standard input ($0.05) and output ($0.25).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "OpenAI Reserved Capacity / Scale Tier",
+      mechanism: "reserved-capacity-contract",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires OpenAI Enterprise agreement for $PM Reserved Capacity or Scale Tier.",
+      unusedCapacityRisk:
+        "Prepaid $PM reservation is commit-or-lose; bursts overflow to PAYG while idle minutes remain billed.",
+      officialSourceUrl: "https://openai.com/api/pricing/",
+      summary:
+        "Eligible via custom $PM Reserved Capacity / Scale Tier (30+ days); no fixed public % discount published.",
     },
   },
 
@@ -173,11 +269,18 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "ttl-write-and-read",
       cachedInputPricePer1M: 0.2,
+      minCacheableTokens: 512,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m ephemeral (refreshes on hit)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 60,
+      extendedTtlLabel: "1h extended",
+      extendedCacheWriteMultiplier: 2.0,
       cacheWrite5mMultiplier: 1.25,
       cacheWrite1hMultiplier: 2.0,
       cacheReadMultiplier: 0.05,
       summary:
-        "5m write 1.25x ($5.00), 1h write 2.0x ($8.00), cache read 0.05x ($0.20 / 1M).",
+        "Min 512 tokens; 5m write 1.25x ($5.00), 1h write 2.0x ($8.00), cache read 0.05x ($0.20 / 1M).",
     },
     batchPricing: {
       supported: true,
@@ -189,6 +292,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: true,
       summary:
         "Message Batches API applies 50% off ($2.00 in / $10.00 out) and stacks with prompt caching.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Enterprise / Cloud Provisioned Throughput (Bedrock / Vertex)",
+      mechanism: "hyperscaler-or-enterprise-pt",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 2000,
+      channelRequirement:
+        "Direct Priority Tier is closed to new purchases; requires Anthropic Enterprise or AWS Bedrock / Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Non-cancelable 1-month or 6-month Model Unit charges continue during off-peak troughs without rollover.",
+      officialSourceUrl: "https://www.anthropic.com/pricing",
+      summary:
+        "Requires custom Enterprise or AWS Bedrock / Vertex AI Provisioned Throughput contract; no fixed public % discount.",
     },
   },
   {
@@ -211,11 +331,18 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "ttl-write-and-read",
       cachedInputPricePer1M: 0.1,
+      minCacheableTokens: 512,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m ephemeral (refreshes on hit)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 60,
+      extendedTtlLabel: "1h extended",
+      extendedCacheWriteMultiplier: 2.0,
       cacheWrite5mMultiplier: 1.25,
       cacheWrite1hMultiplier: 2.0,
       cacheReadMultiplier: 0.05,
       summary:
-        "5m write 1.25x ($2.50), 1h write 2.0x ($4.00), cache read 0.05x ($0.10 / 1M).",
+        "Min 512 tokens; 5m write 1.25x ($2.50), 1h write 2.0x ($4.00), cache read 0.05x ($0.10 / 1M).",
     },
     batchPricing: {
       supported: true,
@@ -227,6 +354,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: true,
       summary:
         "Message Batches API applies 50% off ($1.00 in / $5.00 out) and stacks with prompt caching.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Enterprise / Cloud Provisioned Throughput (Bedrock / Vertex)",
+      mechanism: "hyperscaler-or-enterprise-pt",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 2000,
+      channelRequirement:
+        "Direct Priority Tier is closed to new purchases; requires Anthropic Enterprise or AWS Bedrock / Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Non-cancelable 1-month or 6-month Model Unit charges continue during off-peak troughs without rollover.",
+      officialSourceUrl: "https://www.anthropic.com/pricing",
+      summary:
+        "Requires custom Enterprise or AWS Bedrock / Vertex AI Provisioned Throughput contract; no fixed public % discount.",
     },
   },
   {
@@ -249,11 +393,18 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "ttl-write-and-read",
       cachedInputPricePer1M: 0.01,
+      minCacheableTokens: 512,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m ephemeral (refreshes on hit)",
+      cacheWriteMultiplier: 1.25,
+      extendedTtlMinutes: 60,
+      extendedTtlLabel: "1h extended",
+      extendedCacheWriteMultiplier: 2.0,
       cacheWrite5mMultiplier: 1.25,
       cacheWrite1hMultiplier: 2.0,
       cacheReadMultiplier: 0.1,
       summary:
-        "5m write 1.25x ($0.125), 1h write 2.0x ($0.20), cache read 0.10x ($0.01 / 1M for <=100K).",
+        "Min 512 tokens; 5m write 1.25x ($0.125), 1h write 2.0x ($0.20), cache read 0.10x ($0.01 / 1M for <=100K).",
     },
     batchPricing: {
       supported: true,
@@ -265,6 +416,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: true,
       summary:
         "Message Batches API applies 50% off ($0.05 in / $0.25 out for <=100K) and stacks with caching.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Enterprise / Cloud Provisioned Throughput (Bedrock / Vertex)",
+      mechanism: "hyperscaler-or-enterprise-pt",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 2000,
+      channelRequirement:
+        "Direct Priority Tier is closed to new purchases; requires Anthropic Enterprise or AWS Bedrock / Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Non-cancelable 1-month or 6-month Model Unit charges continue during off-peak troughs without rollover.",
+      officialSourceUrl: "https://www.anthropic.com/pricing",
+      summary:
+        "Requires custom Enterprise or AWS Bedrock / Vertex AI Provisioned Throughput contract; no fixed public % discount.",
     },
   },
 
@@ -291,9 +459,13 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "implicit-and-explicit",
       cachedInputPricePer1M: 0.2,
+      minCacheableTokens: 4096,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m minimum implicit TTL",
+      cacheWriteMultiplier: 1.0,
       cacheReadMultiplier: 0.05,
       summary:
-        "Context caching read discount up to 95% (0.05x input); exact hourly storage fee varies by TTL.",
+        "Min 4,096 tokens; read discount up to 95% (0.05x input); hourly storage fee applies for explicit TTL.",
     },
     batchPricing: {
       supported: true,
@@ -305,6 +477,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: true,
       summary:
         "Batch API grants 50% off ($2.00 in / $10.00 out) and supports cached_content.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Vertex AI Provisioned Throughput (GSUs) & GCP CUDs",
+      mechanism: "provisioned-throughput-gsus",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires migrating from Google AI Studio to Google Cloud Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Fixed non-refundable hourly GSU billing continues during idle windows; unused throughput does not roll over.",
+      officialSourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+      summary:
+        "Supported on Vertex AI (1w/1m/3m/1y GSU terms & GCP CUDs); hourly GSU rates vary by commitment term.",
     },
   },
   {
@@ -327,9 +516,13 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "implicit-and-explicit",
       cachedInputPricePer1M: 0.15,
+      minCacheableTokens: 4096,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m minimum implicit TTL",
+      cacheWriteMultiplier: 1.0,
       cacheReadMultiplier: 0.05,
       summary:
-        "Context caching read discount up to 95% (0.05x input); storage fee depends on TTL.",
+        "Min 4,096 tokens; read discount up to 95% (0.05x input); hourly storage fee applies for explicit TTL.",
     },
     batchPricing: {
       supported: true,
@@ -341,6 +534,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: true,
       summary:
         "Batch API grants 50% off ($1.50 in / $7.50 out) and supports cached_content.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Vertex AI Provisioned Throughput (GSUs) & GCP CUDs",
+      mechanism: "provisioned-throughput-gsus",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires migrating from Google AI Studio to Google Cloud Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Fixed non-refundable hourly GSU billing continues during idle windows; unused throughput does not roll over.",
+      officialSourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+      summary:
+        "Supported on Vertex AI (1w/1m/3m/1y GSU terms & GCP CUDs); hourly GSU rates vary by commitment term.",
     },
   },
   {
@@ -363,9 +573,13 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "implicit-and-explicit",
       cachedInputPricePer1M: 0.075,
+      minCacheableTokens: 4096,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m minimum implicit TTL",
+      cacheWriteMultiplier: 1.0,
       cacheReadMultiplier: 0.05,
       summary:
-        "Paid-tier context caching read discount up to 95% (0.05x input).",
+        "Min 4,096 tokens; Paid-tier context caching read discount up to 95% (0.05x input).",
     },
     batchPricing: {
       supported: true,
@@ -377,6 +591,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: true,
       summary:
         "Paid-tier Batch API grants 50% off ($0.75 in / $3.75 out).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Vertex AI Provisioned Throughput (GSUs) & GCP CUDs",
+      mechanism: "provisioned-throughput-gsus",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires migrating from Google AI Studio to Google Cloud Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Fixed non-refundable hourly GSU billing continues during idle windows; unused throughput does not roll over.",
+      officialSourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+      summary:
+        "Supported on Vertex AI (1w/1m/3m/1y GSU terms & GCP CUDs); hourly GSU rates vary by commitment term.",
     },
   },
   {
@@ -399,6 +630,10 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: false,
       mechanism: "implicit-and-explicit",
       cachedInputPricePer1M: null,
+      minCacheableTokens: 4096,
+      defaultTtlMinutes: 5,
+      defaultTtlLabel: "5m minimum implicit TTL",
+      cacheWriteMultiplier: 1.0,
       summary:
         "Model-specific cached read USD rate for 3.5 Flash-Lite not explicitly verified in current table.",
     },
@@ -411,6 +646,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Up to 24 hours",
       stackableWithCaching: null,
       summary: "Batch API provides 50% reduction ($0.15 in / $1.25 out).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Vertex AI Provisioned Throughput (GSUs) & GCP CUDs",
+      mechanism: "provisioned-throughput-gsus",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 1500,
+      channelRequirement:
+        "Requires migrating from Google AI Studio to Google Cloud Vertex AI Provisioned Throughput.",
+      unusedCapacityRisk:
+        "Fixed non-refundable hourly GSU billing continues during idle windows; unused throughput does not roll over.",
+      officialSourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+      summary:
+        "Supported on Vertex AI (1w/1m/3m/1y GSU terms & GCP CUDs); hourly GSU rates vary by commitment term.",
     },
   },
 
@@ -436,6 +688,10 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.07,
+      minCacheableTokens: null,
+      defaultTtlMinutes: null,
+      defaultTtlLabel: "Automatic prefix cache (provider-managed TTL)",
+      cacheWriteMultiplier: 1.0,
       cacheReadMultiplier: 0.1,
       summary: "Cached input billed at $0.07 / 1M tokens (90% discount).",
     },
@@ -448,6 +704,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Asynchronous batch window",
       stackableWithCaching: null,
       summary: "Batch processing cuts standard rates by 50% ($0.35 in / $1.05 out).",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Mistral Enterprise Volume / Cloud PT Contract",
+      mechanism: "enterprise-volume-contract",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 12,
+      minMonthlyBaselineSpendUsd: 5000,
+      channelRequirement:
+        "Requires annual Enterprise agreement on La Plateforme or Azure / Bedrock / Vertex.",
+      unusedCapacityRisk:
+        "Annual committed spend minimums carry forfeit risk if monthly traffic declines below commitment.",
+      officialSourceUrl: "https://docs.mistral.ai/getting-started/pricing/",
+      summary:
+        "Custom annual Enterprise volume contracts available (~$5,000+/mo equivalent scale); no public fixed % table.",
     },
   },
   {
@@ -479,6 +752,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: false,
       summary: "Batch processing cuts standard rates by 50% ($0.075 in / $0.30 out).",
     },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Mistral Enterprise Volume / Cloud PT Contract",
+      mechanism: "enterprise-volume-contract",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 12,
+      minMonthlyBaselineSpendUsd: 5000,
+      channelRequirement:
+        "Requires annual Enterprise agreement on La Plateforme or Azure / Bedrock / Vertex.",
+      unusedCapacityRisk:
+        "Annual committed spend minimums carry forfeit risk if monthly traffic declines below commitment.",
+      officialSourceUrl: "https://docs.mistral.ai/getting-started/pricing/",
+      summary:
+        "Custom annual Enterprise volume contracts available (~$5,000+/mo equivalent scale); no public fixed % table.",
+    },
   },
   {
     providerId: "mistral",
@@ -499,6 +789,10 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.0125,
+      minCacheableTokens: null,
+      defaultTtlMinutes: null,
+      defaultTtlLabel: "Automatic prefix cache (provider-managed TTL)",
+      cacheWriteMultiplier: 1.0,
       summary: "Cached input billed at $0.0125 / 1M tokens.",
     },
     batchPricing: {
@@ -510,6 +804,12 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Asynchronous batch window",
       stackableWithCaching: null,
       summary: "Batch API applies 50% off ($0.0525 in / $0.15 out).",
+    },
+    committedCapacity: {
+      supported: false,
+      verified: true,
+      summary:
+        "Preview model (`mistral-5-nano`) is ineligible for long-term committed capacity contracts.",
     },
   },
 
@@ -536,10 +836,14 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "cache-hit-miss",
       cachedInputPricePer1M: 0.044,
+      minCacheableTokens: 64,
+      defaultTtlMinutes: 240,
+      defaultTtlLabel: "Automatic disk cache (hours to days)",
+      cacheWriteMultiplier: 1.0,
       peakCachedInputPricePer1M: 0.044,
       offPeakCachedInputPricePer1M: 0.022,
       summary:
-        "Automatic context cache hit: $0.044 / 1M (Peak) or $0.022 / 1M (Off-Peak).",
+        "Min 64 tokens; zero extra write fee; automatic cache hit $0.044 / 1M (Peak) or $0.022 / 1M (Off-Peak).",
     },
     batchPricing: {
       supported: false,
@@ -554,6 +858,12 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       offPeakOutputPricePer1M: 1.98,
       peakInputPricePer1M: 1.32,
       peakOutputPricePer1M: 3.96,
+    },
+    committedCapacity: {
+      supported: false,
+      verified: true,
+      summary:
+        "DeepSeek direct API does not offer committed-capacity contracts (uses Peak vs. 50% Off-Peak PAYG windows).",
     },
   },
   {
@@ -576,10 +886,14 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "cache-hit-miss",
       cachedInputPricePer1M: 0.006,
+      minCacheableTokens: 64,
+      defaultTtlMinutes: 240,
+      defaultTtlLabel: "Automatic disk cache (hours to days)",
+      cacheWriteMultiplier: 1.0,
       peakCachedInputPricePer1M: 0.006,
       offPeakCachedInputPricePer1M: 0.003,
       summary:
-        "Automatic context cache hit: $0.006 / 1M (Peak) or $0.003 / 1M (Off-Peak).",
+        "Min 64 tokens; zero extra write fee; automatic cache hit $0.006 / 1M (Peak) or $0.003 / 1M (Off-Peak).",
     },
     batchPricing: {
       supported: false,
@@ -594,6 +908,12 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       offPeakOutputPricePer1M: 0.6,
       peakInputPricePer1M: 0.3,
       peakOutputPricePer1M: 1.2,
+    },
+    committedCapacity: {
+      supported: false,
+      verified: true,
+      summary:
+        "DeepSeek direct API does not offer committed-capacity contracts (uses Peak vs. 50% Off-Peak PAYG windows).",
     },
   },
 
@@ -630,6 +950,12 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       summary:
         "Groq Batch API offers 50% off eligible models; exact preview eligibility should be confirmed in console.",
     },
+    committedCapacity: {
+      supported: false,
+      verified: true,
+      summary:
+        "Preview model (`qwen/qwen3.8-27b`) is ineligible for Groq committed Performance Tier capacity bundles.",
+    },
   },
   {
     providerId: "groq",
@@ -651,6 +977,10 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.075,
+      minCacheableTokens: null,
+      defaultTtlMinutes: null,
+      defaultTtlLabel: "Automatic prefix cache",
+      cacheWriteMultiplier: 1.0,
       cacheReadMultiplier: 0.5,
       summary: "50% discount on matched cached input tokens ($0.075 / 1M).",
     },
@@ -664,6 +994,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: false,
       summary:
         "Batch API cuts rates by 50% ($0.075 in / $0.30 out); does not stack with prompt caching.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Groq Performance Tier Provisioned Bundles",
+      mechanism: "provisioned-lpu-bundles",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 3000,
+      channelRequirement:
+        "Requires Groq Enterprise Performance Tier input/output LPU capacity agreement.",
+      unusedCapacityRisk:
+        "Dedicated LPU bundles bill continuously regardless of idle valleys between bursts.",
+      officialSourceUrl: "https://groq.com/pricing",
+      summary:
+        "Eligible for Groq Enterprise Performance Tier bundles; custom contract rate required.",
     },
   },
   {
@@ -686,6 +1033,10 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       verified: true,
       mechanism: "automatic-prefix",
       cachedInputPricePer1M: 0.0375,
+      minCacheableTokens: null,
+      defaultTtlMinutes: null,
+      defaultTtlLabel: "Automatic prefix cache",
+      cacheWriteMultiplier: 1.0,
       cacheReadMultiplier: 0.5,
       summary: "50% discount on matched cached input tokens ($0.0375 / 1M).",
     },
@@ -699,6 +1050,23 @@ export const VERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: false,
       summary:
         "Batch API cuts rates by 50% ($0.0375 in / $0.15 out); does not stack with prompt caching.",
+    },
+    committedCapacity: {
+      supported: true,
+      verified: true,
+      programName: "Groq Performance Tier Provisioned Bundles",
+      mechanism: "provisioned-lpu-bundles",
+      verifiedDiscountPercentage: null,
+      supportsHypotheticalScenario: true,
+      minCommitmentTermMonths: 1,
+      minMonthlyBaselineSpendUsd: 3000,
+      channelRequirement:
+        "Requires Groq Enterprise Performance Tier input/output LPU capacity agreement.",
+      unusedCapacityRisk:
+        "Dedicated LPU bundles bill continuously regardless of idle valleys between bursts.",
+      officialSourceUrl: "https://groq.com/pricing",
+      summary:
+        "Eligible for Groq Enterprise Performance Tier bundles; custom contract rate required.",
     },
   },
 ];

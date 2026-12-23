@@ -26,12 +26,18 @@ export const UNVERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
     promptCaching: {
       supported: false,
       verified: false,
-      summary: "Unavailable — legacy alias retired; use `deepseek-flash` instead.",
+      summary:
+        "Unavailable — legacy alias retired; use `deepseek-flash` instead.",
     },
     batchPricing: {
       supported: false,
       verified: false,
       summary: "Unavailable — legacy alias retired.",
+    },
+    committedCapacity: {
+      supported: false,
+      verified: false,
+      summary: "Unavailable — legacy alias retired and DeepSeek direct API has no committed-capacity contracts.",
     },
   },
   {
@@ -64,6 +70,12 @@ export const UNVERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       stackableWithCaching: null,
       summary: "Custom batch agreements only; no public token rate.",
     },
+    committedCapacity: {
+      supported: false,
+      verified: false,
+      summary:
+        "Unverified — public token pricing is unavailable; committed capacity discounts cannot be calculated.",
+    },
   },
   {
     providerId: "groq",
@@ -94,6 +106,12 @@ export const UNVERIFIED_MODEL_CATALOG: CatalogModelEntry[] = [
       turnaroundWindow: "Custom Enterprise SLA",
       stackableWithCaching: null,
       summary: "Custom batch agreements only; no public token rate.",
+    },
+    committedCapacity: {
+      supported: false,
+      verified: false,
+      summary:
+        "Unverified — public token pricing is unavailable; committed capacity discounts cannot be calculated.",
     },
   },
 ];

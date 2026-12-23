@@ -17,6 +17,13 @@ const promptCachingSchema = z.discriminatedUnion("supported", [
       "cache-hit-miss",
     ]),
     cachedInputPricePer1M: z.number().nonnegative().nullable(),
+    minCacheableTokens: z.number().int().positive().nullable(),
+    defaultTtlMinutes: z.number().positive().nullable(),
+    defaultTtlLabel: z.string().min(1),
+    cacheWriteMultiplier: z.number().positive(),
+    extendedTtlMinutes: z.number().positive().nullable().optional(),
+    extendedTtlLabel: z.string().min(1).optional(),
+    extendedCacheWriteMultiplier: z.number().positive().optional(),
     cacheWrite5mMultiplier: z.number().positive().optional(),
     cacheWrite1hMultiplier: z.number().positive().optional(),
     cacheReadMultiplier: z.number().positive().max(1).optional(),
@@ -40,6 +47,35 @@ const batchPricingSchema = z.discriminatedUnion("supported", [
     batchOutputPricePer1M: z.number().nonnegative().nullable(),
     turnaroundWindow: z.string().min(1),
     stackableWithCaching: z.boolean().nullable(),
+    requestRestrictions: z.string().min(1).optional(),
+    summary: z.string().min(1),
+  }),
+]);
+
+const committedCapacitySchema = z.discriminatedUnion("supported", [
+  z.object({
+    supported: z.literal(false),
+    verified: z.boolean(),
+    summary: z.string().min(1),
+  }),
+  z.object({
+    supported: z.literal(true),
+    verified: z.boolean(),
+    programName: z.string().min(1),
+    mechanism: z.enum([
+      "reserved-capacity-contract",
+      "provisioned-throughput-gsus",
+      "hyperscaler-or-enterprise-pt",
+      "enterprise-volume-contract",
+      "provisioned-lpu-bundles",
+    ]),
+    verifiedDiscountPercentage: z.number().min(0).max(100).nullable(),
+    supportsHypotheticalScenario: z.boolean(),
+    minCommitmentTermMonths: z.number().positive(),
+    minMonthlyBaselineSpendUsd: z.number().nonnegative(),
+    channelRequirement: z.string().min(1),
+    unusedCapacityRisk: z.string().min(1),
+    officialSourceUrl: z.string().url(),
     summary: z.string().min(1),
   }),
 ]);
@@ -76,6 +112,7 @@ export const catalogModelEntrySchema = z
     availabilityNote: z.string().optional(),
     promptCaching: promptCachingSchema,
     batchPricing: batchPricingSchema,
+    committedCapacity: committedCapacitySchema.optional(),
     timeWindowPricing: z
       .object({
         peakWindowUtc: z.string().min(1),

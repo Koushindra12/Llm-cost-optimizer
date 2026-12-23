@@ -78,6 +78,13 @@ Currency is **USD per 1,000,000 (1M) tokens** unless explicitly noted otherwise.
 | Groq | `openai/gpt-oss-120b` | Yes | $0.075 | 50% discount on matched cached inputs | Verified | https://groq.com/pricing | 2026-12-21 |
 | Groq | `openai/gpt-oss-20b` | Yes | $0.0375 | 50% discount on matched cached inputs | Verified | https://groq.com/pricing | 2026-12-21 |
 
+### Prompt Caching Minimum Prefix Thresholds & TTLs
+- **OpenAI**: Minimum **1,024** tokens; default **30-minute** TTL (`1.25x` write) or optional **12-hour** TTL (`2.5x` write).
+- **Anthropic**: Minimum **512** tokens for Claude 5.5 models; **5-minute** ephemeral TTL (`1.25x` write, refreshed on hits) or **1-hour** extended TTL (`2.0x` write).
+- **Google Gemini**: Minimum **4,096** tokens on Gemini 4 models; default **5-minute** implicit TTL (`1.0x` base input on write; explicit TTL incurs hourly storage).
+- **DeepSeek**: Minimum **64** tokens; automatic disk cache (`hours to days`, no manual TTL, `0` extra write or storage fee).
+- **Mistral & Groq**: Provider-managed automatic prefix cache where supported (`mistral-small-latest` does not support prompt caching; exact numeric token floor undocumented).
+
 ---
 
 ## 4. Batch API Pricing (Provider-Specific)
@@ -103,3 +110,18 @@ Currency is **USD per 1,000,000 (1M) tokens** unless explicitly noted otherwise.
 | Groq | `qwen/qwen3.8-27b` | Yes | 50% | Unverified | Unverified | No | Preview batch pricing not explicitly itemized | https://groq.com/pricing |
 | Groq | `openai/gpt-oss-120b` | Yes | 50% | $0.075 | $0.30 | No | Batch does not stack with prompt caching | https://groq.com/pricing |
 | Groq | `openai/gpt-oss-20b` | Yes | 50% | $0.0375 | $0.15 | No | Batch does not stack with prompt caching | https://groq.com/pricing |
+
+---
+
+## 5. Committed Capacity & Provisioned Throughput Arrangements
+
+> **Important Disclosure**: Unlike self-serve token and Batch API tables, **none of the six providers publish a uniform flat public 20% committed-capacity percentage discount across all SKUs** on their standard API pricing pages. Committed capacity is sold via custom enterprise reservations, hourly Generative AI Scale Units (GSUs), Model Units (MUs), or LPU capacity bundles. In `committed-capacity-engine`, any default 20% discount scenario is explicitly labeled **`hypothetical-scenario` (not a verified public rate card)** unless a real verified contract rate is supplied.
+
+| Provider | Program / Mechanism | Eligible Catalog Models | Excluded Models | Published Self-Serve % Discount | Commitment Conditions & Idle-Capacity Risk | Official Source URL | Date Checked |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **OpenAI** | Reserved Capacity (`$PM`) / Scale Tier | `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna` | — | Custom contract (`null` public %) | 30+ day term; enterprise threshold (~$1,500+/mo ref); unused reserved `$PM` is commit-or-lose; bursts overflow to PAYG | https://openai.com/api/pricing/ | 2026-12-21 |
+| **Anthropic** | Enterprise / Hyperscaler PT (AWS Bedrock, Vertex AI) | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | — | Custom contract (`null` public %) | Direct API Priority Tier closed to new purchases; Bedrock/Enterprise PT uses 1m/6m non-cancelable terms (~$2,000+/mo ref) | https://www.anthropic.com/pricing | 2026-12-21 |
+| **Google Gemini** | Vertex AI Provisioned Throughput (GSUs) & GCP CUDs | `gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-3.5-flash-lite` | Direct AI Studio keys (must use Vertex AI) | Custom hourly GSU terms (`null` public %) | 1w / 1m / 3m / 1y non-refundable GSU terms; idle throughput does not roll over | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-21 |
+| **Mistral** | Enterprise Volume / Cloud PT Contract | `mistral-large-latest`, `mistral-small-latest` | `mistral-5-nano` (Preview) | Custom annual contract (`null` public %) | Annual custom volume commitment (~$5,000+/mo ref); Preview models excluded | https://docs.mistral.ai/getting-started/pricing/ | 2026-12-21 |
+| **DeepSeek** | None (Not Offered) | **None** | `deepseek-v4-pro`, `deepseek-flash`, `deepseek-chat` | N/A (`supported: false`) | Uses Peak vs. 50% Off-Peak PAYG windows and disk caching instead of committed contracts | https://api-docs.deepseek.com/quick_start/pricing | 2026-12-21 |
+| **Groq** | Enterprise Performance Tier LPU Bundles | `openai/gpt-oss-120b`, `openai/gpt-oss-20b` | `qwen/qwen3.8-27b` (Preview), Enterprise Llama (`unverified`) | Custom bundle quote (`null` public %) | Dedicated input/output LPU bundles (~$3,000+/mo ref); unverified & preview models strictly excluded | https://groq.com/pricing | 2026-12-21 |

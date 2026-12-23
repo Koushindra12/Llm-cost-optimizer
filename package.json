@@ -9,7 +9,16 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.ts",
     "test:pricing": "node --test tests/pricing-catalog.test.ts",
-    "test:cost": "node --test tests/cost-engine.test.ts"
+    "test:cost": "node --test tests/cost-engine.test.ts",
+    "test:downgrade": "node --test tests/downgrade-engine.test.ts",
+    "test:caching": "node --test tests/caching-engine.test.ts",
+    "test:batch": "node --test tests/batch-engine.test.ts",
+    "test:routing": "node --test tests/routing-engine.test.ts",
+    "test:committed": "node --test tests/committed-capacity-engine.test.ts",
+    "test:analyzer": "node --test tests/gemini-analyzer.test.ts",
+    "test:supabase": "node --test tests/supabase-backend.test.ts",
+    "test:sharing": "node --test tests/sharing-email.test.ts",
+    "test:security": "node --test tests/security-audit.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
@@ -19,6 +28,7 @@
     "@radix-ui/react-switch": "^1.2.5",
     "@radix-ui/react-tabs": "^1.1.12",
     "@radix-ui/react-tooltip": "^1.2.7",
+    "@supabase/supabase-js": "^2.121.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.16.0",
@@ -28,6 +38,7 @@
     "react-dom": "19.3.1",
     "react-hook-form": "^7.56.4",
     "recharts": "^2.15.3",
+    "resend": "^6.51.1",
     "tailwind-merge": "^3.3.0",
     "zod": "^3.25.49"
   },

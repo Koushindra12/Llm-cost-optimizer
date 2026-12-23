@@ -62,6 +62,17 @@ export type PromptCachingMetadata =
         | "implicit-and-explicit"
         | "cache-hit-miss";
       cachedInputPricePer1M: number | null;
+      /** Minimum repeated prefix tokens required for caching to engage (null if undocumented) */
+      minCacheableTokens: number | null;
+      /** Default cache lifetime in minutes (null if best-effort / undocumented) */
+      defaultTtlMinutes: number | null;
+      defaultTtlLabel: string;
+      /** Multiplier on standard input price when writing/creating cache (1.0 = standard rate) */
+      cacheWriteMultiplier: number;
+      /** Optional extended TTL window in minutes (e.g. Anthropic 1h = 60, OpenAI 12h = 720) */
+      extendedTtlMinutes?: number | null;
+      extendedTtlLabel?: string;
+      extendedCacheWriteMultiplier?: number;
       cacheWrite5mMultiplier?: number;
       cacheWrite1hMultiplier?: number;
       cacheReadMultiplier?: number;
@@ -84,6 +95,34 @@ export type BatchPricingMetadata =
       batchOutputPricePer1M: number | null;
       turnaroundWindow: string;
       stackableWithCaching: boolean | null;
+      requestRestrictions?: string;
+      summary: string;
+    };
+
+export type CommittedCapacityMetadata =
+  | {
+      supported: false;
+      verified: boolean;
+      summary: string;
+    }
+  | {
+      supported: true;
+      verified: boolean;
+      programName: string;
+      mechanism:
+        | "reserved-capacity-contract"
+        | "provisioned-throughput-gsus"
+        | "hyperscaler-or-enterprise-pt"
+        | "enterprise-volume-contract"
+        | "provisioned-lpu-bundles";
+      /** Published fixed % discount off PAYG rates, or null if contract-negotiated */
+      verifiedDiscountPercentage: number | null;
+      supportsHypotheticalScenario: boolean;
+      minCommitmentTermMonths: number;
+      minMonthlyBaselineSpendUsd: number;
+      channelRequirement: string;
+      unusedCapacityRisk: string;
+      officialSourceUrl: string;
       summary: string;
     };
 
@@ -123,5 +162,6 @@ export interface CatalogModelEntry {
   availabilityNote?: string;
   promptCaching: PromptCachingMetadata;
   batchPricing: BatchPricingMetadata;
+  committedCapacity?: CommittedCapacityMetadata;
   timeWindowPricing?: TimeWindowPricingMetadata;
 }

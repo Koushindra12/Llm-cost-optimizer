@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-build:
+    name: Lint, Typecheck, Test & Build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript type checks
+        run: npx tsc --noEmit
+
+      - name: Run automated test suite
+        run: npm test
+        env:
+          AI_DAILY_BUDGET_USD: "5"
+
+      - name: Build Next.js production bundle
+        run: npm run build
+        env:
+          # Safe non-secret placeholder config for build-time static analysis only.
+          # Never commit real API keys or service role secrets in workflow files.
+          NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+          AI_DAILY_BUDGET_USD: "5"

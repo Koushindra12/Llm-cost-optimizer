@@ -62,6 +62,10 @@ export const leadCaptureSchema = z.object({
     .optional(),
   role: z.string().trim().max(60).optional(),
   monthlySpendBand: z.string().optional(),
+  consentAccepted: z.boolean().refine((v) => v === true, {
+    message: "Please confirm consent before submitting.",
+  }),
+  marketingConsent: z.boolean().optional(),
 });
 
 export type LeadCaptureFormValues = z.infer<typeof leadCaptureSchema>;
